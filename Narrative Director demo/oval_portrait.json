@@ -1,0 +1,868 @@
+{
+  "meta": {
+    "title": "Овальный портрет",
+    "original_author": "Эдгар Аллан По",
+    "version": "2.0",
+    "start_scene": "act1_castle_entry",
+    "assets": {
+      "backgrounds": [
+        "castle_corridor_night",
+        "castle_bedroom_dark",
+        "castle_bedroom_candlelight",
+        "portrait_alcove_shadow",
+        "portrait_alcove_closeup",
+        "book_pages_closeup",
+        "tower_studio_day",
+        "tower_studio_dusk",
+        "tower_studio_fire"
+      ],
+      "bgm": [
+        "wind_howling_castle",
+        "melancholy_strings",
+        "tense_heartbeat",
+        "tragic_piano"
+      ],
+      "sfx": [
+        "door_creak",
+        "match_strike",
+        "page_turn",
+        "brush_stroke",
+        "fire_crackle",
+        "gasp_shock",
+        "footsteps_stone"
+      ]
+    }
+  },
+  "initial_stats": {
+    "sanity": 80,
+    "obsession": 15
+  },
+  "characters": {
+    "narrator": {
+      "name": "",
+      "color": "#A0AAB5",
+      "emotions": [
+        "neutral"
+      ]
+    },
+    "traveler": {
+      "name": "Путник",
+      "color": "#D4C4A8",
+      "emotions": [
+        "neutral",
+        "pain",
+        "curious",
+        "fear",
+        "delirium"
+      ]
+    },
+    "pedro": {
+      "name": "Педро",
+      "color": "#8C9BA5",
+      "emotions": [
+        "neutral",
+        "worried",
+        "sleeping"
+      ]
+    },
+    "painter": {
+      "name": "Художник",
+      "color": "#C86D51",
+      "emotions": [
+        "neutral",
+        "passionate",
+        "manic",
+        "despair"
+      ]
+    },
+    "maiden": {
+      "name": "Девушка",
+      "color": "#E6B8B8",
+      "emotions": [
+        "smiling",
+        "meek",
+        "pale",
+        "fading"
+      ]
+    }
+  },
+  "scenes": {
+    "act1_castle_entry": {
+      "bg": "apennines_castle_exterior",
+      "bgm": "wind_howling_castle",
+      "steps": [
+        {
+          "id": "s1_entry_1",
+          "type": "sfx",
+          "sound": "door_creak"
+        },
+        {
+          "id": "s1_entry_2",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Апеннины. Глухая ночь. Замок, в который мы ворвались силой, оказался покинут лишь недавно — его мрачное великолепие еще хранило следы прежних хозяев.",
+          "ai_flavor": {
+            "enabled": true,
+            "prompt": "Добавь 1 короткое предложение о тяжелом воздухе старинного замка и усталости раненого путника (рассудок: {sanity}/100)."
+          }
+        },
+        {
+          "id": "s1_entry_3",
+          "type": "dialogue",
+          "char": "pedro",
+          "emotion": "worried",
+          "text": "Синьор, вы теряете кровь. Нам нельзя оставаться внизу — нужно выбрать одну из отдаленных башенных комнат."
+        },
+        {
+          "id": "s1_entry_4",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "pain",
+          "text": "Веди, Педро... Моя рана горит огнем, а в голове шумит от жара."
+        },
+        {
+          "id": "s1_entry_5",
+          "type": "sfx",
+          "sound": "footsteps_stone"
+        },
+        {
+          "id": "s1_entry_6",
+          "type": "jump",
+          "next_scene": "act1_bedroom_explore"
+        }
+      ]
+    },
+    "act1_bedroom_explore": {
+      "bg": "castle_bedroom_dark",
+      "bgm": "wind_howling_castle",
+      "steps": [
+        {
+          "id": "s1_bed_1",
+          "type": "dialogue",
+          "char": "pedro",
+          "emotion": "worried",
+          "text": "Я запер тяжелые двери и наглухо затворил ставни. Вот высокий многосвечный канделябр у изголовья, чтобы отогнать ночную тьму."
+        },
+        {
+          "id": "s1_bed_2",
+          "type": "sfx",
+          "sound": "match_strike"
+        },
+        {
+          "id": "s1_bed_3",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "pain",
+          "text": "Благодарю. Ложись и ты, Педро. Сон не идет ко мне, я побуду один."
+        },
+        {
+          "id": "s1_bed_4",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Вскоре ровное дыхание слуги подтвердило, что он уснул. В полумраке покоев угадывались очертания странной комнаты с нишами и тяжелыми портьерами."
+        },
+        {
+          "id": "s1_bed_5",
+          "type": "choice",
+          "char": "traveler",
+          "emotion": "curious",
+          "prompt_text": "Лихорадка не дает уснуть. Осмотрите комнату вокруг постели:",
+          "options": [
+            {
+              "text": "Ощупать складки парчовых подушек рядом с собой",
+              "stats_delta": {
+                "sanity": 0,
+                "obsession": 5
+              },
+              "next_scene": "act1_find_book"
+            },
+            {
+              "text": "Вглядеться в темные стены и трофеи, развешанные в нишах",
+              "stats_delta": {
+                "sanity": -5,
+                "obsession": 5
+              },
+              "next_scene": "act1_inspect_walls"
+            },
+            {
+              "text": "Приподняться и прислушаться к завыванию ветра за ставнями",
+              "stats_delta": {
+                "sanity": 5,
+                "obsession": -5
+              },
+              "next_scene": "act1_listen_wind"
+            }
+          ]
+        }
+      ]
+    },
+    "act1_listen_wind": {
+      "bg": "castle_bedroom_dark",
+      "bgm": "wind_howling_castle",
+      "steps": [
+        {
+          "id": "s1_wind_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Ставни сбиты на совесть, но в дальнем углу покоев мерцание свечей выхватывает из мрака позолоченные рамы множества картин, скрытых в глубоких нишах."
+        },
+        {
+          "id": "s1_wind_2",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "curious",
+          "text": "Странное убранство для спальни... Стены увешаны полотнами, но отсюда видны лишь тени."
+        },
+        {
+          "id": "s1_wind_3",
+          "type": "choice",
+          "char": "traveler",
+          "emotion": "curious",
+          "prompt_text": "Что проверить дальше?",
+          "options": [
+            {
+              "text": "Проверить изголовье постели и подушки",
+              "stats_delta": {
+                "sanity": 0,
+                "obsession": 5
+              },
+              "next_scene": "act1_find_book"
+            },
+            {
+              "text": "Попытаться разглядеть картины в нишах при слабом свете",
+              "stats_delta": {
+                "sanity": -5,
+                "obsession": 10
+              },
+              "next_scene": "act1_inspect_walls"
+            }
+          ]
+        }
+      ]
+    },
+    "act1_inspect_walls": {
+      "bg": "castle_bedroom_candlelight",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "s1_wall_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Стены комнаты украшены причудливыми гобеленами и старинным оружием, а в архитектурных углублениях висят десятки полотен в богатых багетах."
+        },
+        {
+          "id": "s1_wall_2",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "curious",
+          "text": "Картин так много, и все они в тени... Наверняка в такой комнате должен быть каталог или опись."
+        },
+        {
+          "id": "s1_wall_3",
+          "type": "choice",
+          "char": "traveler",
+          "emotion": "curious",
+          "prompt_text": "Где поискать опись полотен?",
+          "options": [
+            {
+              "text": "Обыскать подушки и складки покрывала на постели",
+              "stats_delta": {
+                "sanity": 0,
+                "obsession": 10
+              },
+              "next_scene": "act1_find_book"
+            },
+            {
+              "text": "Потянуться к тяжелому канделябру, чтобы осветить угол",
+              "stats_delta": {
+                "sanity": -5,
+                "obsession": 15
+              },
+              "next_scene": "act1_move_candelabra_early"
+            }
+          ]
+        }
+      ]
+    },
+    "act1_move_candelabra_early": {
+      "bg": "portrait_alcove_shadow",
+      "bgm": "tense_heartbeat",
+      "steps": [
+        {
+          "id": "s1_early_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Вы потянулись к канделябру, но боль в ране заставила опуститься обратно на подушки. Рука наткнулась на твердый кожаный переплет под бархатом."
+        },
+        {
+          "id": "s1_early_2",
+          "type": "jump",
+          "next_scene": "act1_find_book"
+        }
+      ]
+    },
+    "act1_find_book": {
+      "bg": "castle_bedroom_candlelight",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "s1_book_1",
+          "type": "sfx",
+          "sound": "page_turn"
+        },
+        {
+          "id": "s1_book_2",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "curious",
+          "text": "Небольшой томик в темном переплете... На страницах — подробное описание и история каждой картины в этих покоях.",
+          "clue_title": "Каталог картин замка",
+          "ai_flavor": {
+            "enabled": true,
+            "prompt": "Опиши в 1 предложении вид старинной книги при свете свечей."
+          }
+        },
+        {
+          "id": "s1_book_3",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Долгое время вы читали при тусклом пламени, перелистывая страницы, но верхние углы ниш все равно тонули в густом мраке."
+        },
+        {
+          "id": "s1_book_4",
+          "type": "choice",
+          "char": "traveler",
+          "emotion": "curious",
+          "prompt_text": "Свет свечей едва падает на страницы. Как поступить?",
+          "options": [
+            {
+              "text": "Передвинуть канделябр ближе к изголовью, чтобы лучше видеть строки",
+              "stats_delta": {
+                "sanity": -5,
+                "obsession": 10
+              },
+              "next_scene": "act1_alcove_light"
+            },
+            {
+              "text": "Отложить книгу и попытаться уснуть в полутьме",
+              "stats_delta": {
+                "sanity": 10,
+                "obsession": -5
+              },
+              "next_scene": "act1_sleepless_shadow"
+            }
+          ]
+        }
+      ]
+    },
+    "act1_sleepless_shadow": {
+      "bg": "castle_bedroom_dark",
+      "bgm": "tense_heartbeat",
+      "steps": [
+        {
+          "id": "s1_sleep_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Вы закрыли глаза, но лихорадка только обострила слух и зрение. Сквозь веки плясали багровые отблески, а мысль о нечитанных страницах не давала покоя."
+        },
+        {
+          "id": "s1_sleep_2",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "pain",
+          "text": "Нет, сон не придет... Нужно больше света."
+        },
+        {
+          "id": "s1_sleep_3",
+          "type": "jump",
+          "next_scene": "act1_alcove_light"
+        }
+      ]
+    },
+    "act1_alcove_light": {
+      "bg": "portrait_alcove_shadow",
+      "bgm": "tense_heartbeat",
+      "steps": [
+        {
+          "id": "s1_alc_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Вы протянули руку и переставили тяжелый канделябр. Лучи множества свечей брызнули в темную нишу у колонны, которую прежде скрывал тяжелый бархатный полог."
+        },
+        {
+          "id": "s1_alc_2",
+          "type": "sfx",
+          "sound": "gasp_shock"
+        },
+        {
+          "id": "s1_alc_3",
+          "type": "bg_change",
+          "bg": "portrait_alcove_closeup"
+        },
+        {
+          "id": "s1_alc_4",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "fear",
+          "text": "Что это?.. Девушка, едва вступившая в пору расцвета. Погрудный портрет в овальной филигранной раме...",
+          "clue_title": "Овальный портрет в нише",
+          "ai_flavor": {
+            "enabled": true,
+            "prompt": "Опиши пугающее правдоподобие взгляда на портрете с учетом рассудка ({sanity}/100) и одержимости ({obsession}/100)."
+          }
+        },
+        {
+          "id": "s1_alc_5",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Вас охватил внезапный, почти суеверный трепет. В манере письма не было ничего необычного, но само выражение лица казалось живым до ужаса."
+        },
+        {
+          "id": "s1_alc_6",
+          "type": "choice",
+          "char": "traveler",
+          "emotion": "fear",
+          "prompt_text": "Взгляд портрета приковывает вас к месту. Ваше действие?",
+          "options": [
+            {
+              "text": "Поспешно зажмуриться, чтобы стряхнуть наваждение лихорадки",
+              "stats_delta": {
+                "sanity": 5,
+                "obsession": 5
+              },
+              "next_scene": "act1_close_eyes"
+            },
+            {
+              "text": "Не отрываясь всматриваться в черты лица и мазки кисти",
+              "stats_delta": {
+                "sanity": -20,
+                "obsession": 20
+              },
+              "next_scene": "act1_stare_madness"
+            },
+            {
+              "text": "Сразу раскрыть каталог и найти номер этой ниши",
+              "stats_delta": {
+                "sanity": -5,
+                "obsession": 15
+              },
+              "next_scene": "act1_search_catalog"
+            }
+          ]
+        }
+      ]
+    },
+    "act1_close_eyes": {
+      "bg": "portrait_alcove_closeup",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "s1_eyes_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Вы плотно сомкнули веки, проверяя, не обмануло ли вас больное воображение. Спустя минуту вы снова открыли глаза — взгляд девушки по-прежнему смотрел прямо в душу."
+        },
+        {
+          "id": "s1_eyes_2",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "curious",
+          "text": "Это не бред. В книге должно быть объяснение, кто написал это лицо."
+        },
+        {
+          "id": "s1_eyes_3",
+          "type": "jump",
+          "next_scene": "act1_search_catalog"
+        }
+      ]
+    },
+    "act1_stare_madness": {
+      "bg": "portrait_alcove_closeup",
+      "bgm": "tense_heartbeat",
+      "steps": [
+        {
+          "id": "s1_mad_1",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "delirium",
+          "text": "Ее уста словно приоткрылись... В тишине спальни мне чудится тихий вздох из глубины холста!",
+          "ai_flavor": {
+            "enabled": true,
+            "prompt": "Сгенерируй короткую мысль раненого героя, которому кажется, что портрет дышит."
+          }
+        },
+        {
+          "id": "s1_mad_2",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Час за часом вы не могли отвести глаз, пока дрожь не заставила ваши пальцы сжать кожаный переплет книги."
+        },
+        {
+          "id": "s1_mad_3",
+          "type": "jump",
+          "next_scene": "act1_search_catalog"
+        }
+      ]
+    },
+    "act1_search_catalog": {
+      "bg": "book_pages_closeup",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "s1_cat_1",
+          "type": "sfx",
+          "sound": "page_turn"
+        },
+        {
+          "id": "s1_cat_2",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Вы поставили канделябр так, чтобы свет падал прямо на пожелтевшую бумагу, и быстро пролистали страницы до нужного раздела."
+        },
+        {
+          "id": "s1_cat_3",
+          "type": "choice",
+          "char": "traveler",
+          "emotion": "curious",
+          "prompt_text": "В каталоге несколько записей о картинах этой комнаты. Какую прочесть?",
+          "options": [
+            {
+              "text": "Запись №14: «Овальный портрет в восточной нише»",
+              "stats_delta": {
+                "sanity": -5,
+                "obsession": 15
+              },
+              "next_scene": "act2_flashback_start"
+            },
+            {
+              "text": "Сначала бегло просмотреть заметки о прежних владельцах башни",
+              "stats_delta": {
+                "sanity": -5,
+                "obsession": 10
+              },
+              "next_scene": "act1_owner_note"
+            }
+          ]
+        }
+      ]
+    },
+    "act1_owner_note": {
+      "bg": "book_pages_closeup",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "s1_own_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "На полях книги выцветшими чернилами приписано: «Башня на верхнем ярусе была заперта сразу после того, как мастер завершил свой последний труд».",
+          "clue_title": "Заметка на полях книги"
+        },
+        {
+          "id": "s1_own_2",
+          "type": "sfx",
+          "sound": "page_turn"
+        },
+        {
+          "id": "s1_own_3",
+          "type": "jump",
+          "next_scene": "act2_flashback_start"
+        }
+      ]
+    },
+    "act2_flashback_start": {
+      "bg": "tower_studio_day",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "s2_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "«Она была девушкой редчайшей красоты, столь же кроткой, сколь и веселой. Но злой рок свел ее с художником, страстным и суровым, уже обрученным со своим Искусством».",
+          "clue_title": "История создания портрета"
+        },
+        {
+          "id": "s2_2",
+          "type": "dialogue",
+          "char": "maiden",
+          "emotion": "smiling",
+          "text": "Любимый, солнце уже высоко над горами. Посмотри на меня — неужели кисти и краски стали для тебя дороже живого взгляда?"
+        },
+        {
+          "id": "s2_3",
+          "type": "dialogue",
+          "char": "painter",
+          "emotion": "passionate",
+          "text": "Не шевелись, свет мой! Еще один поворот головы... Я должен удержать этот отблеск на твоих щеках. Я сделаю тебя бессмертной!"
+        },
+        {
+          "id": "s2_4",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Она ненавидела лишь его Искусство — свою единственную соперницу. Когда он объявил, что напишет ее портрет, девушка покорно согласилась, хоть и содрогнулась в душе."
+        },
+        {
+          "id": "s2_5",
+          "type": "choice",
+          "char": "painter",
+          "emotion": "passionate",
+          "prompt_text": "Прошли недели в высокой башне, куда свет падал лишь сверху. Вы — Художник. Как вести работу?",
+          "options": [
+            {
+              "text": "Не пускать никого в башню и работать от рассвета до темноты",
+              "stats_delta": {
+                "sanity": -10,
+                "obsession": 20
+              },
+              "next_scene": "act2_tower_isolation"
+            },
+            {
+              "text": "Присмотреться к лицу жены при дневном свете",
+              "stats_delta": {
+                "sanity": 5,
+                "obsession": -10
+              },
+              "next_scene": "act2_notice_paleness"
+            }
+          ]
+        }
+      ]
+    },
+    "act2_notice_paleness": {
+      "bg": "tower_studio_day",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "s2_pale_1",
+          "type": "dialogue",
+          "char": "maiden",
+          "emotion": "meek",
+          "text": "Ничего, дорогой... Я вовсе не устала. Если этот портрет принесет тебе радость, я буду сидеть столько, сколько нужно."
+        },
+        {
+          "id": "s2_pale_2",
+          "type": "dialogue",
+          "char": "painter",
+          "emotion": "passionate",
+          "text": "Ты так кротка... Но посмотри на холст! Краски будто пьют твое тепло, и мне нужно лишь еще несколько сеансов, чтобы закончить."
+        },
+        {
+          "id": "s2_pale_3",
+          "type": "choice",
+          "char": "painter",
+          "emotion": "manic",
+          "prompt_text": "Улыбка на ее губах становится все слабее. Ваше решение?",
+          "options": [
+            {
+              "text": "Продолжить сеансы без перерыва: шедевр почти завершен",
+              "stats_delta": {
+                "sanity": -15,
+                "obsession": 25
+              },
+              "next_scene": "act2_final_stroke"
+            },
+            {
+              "text": "Остановить работу и увести ее из холодной башни",
+              "stats_delta": {
+                "sanity": 20,
+                "obsession": -30
+              },
+              "next_scene": "ending_salvation"
+            }
+          ]
+        }
+      ]
+    },
+    "act2_tower_isolation": {
+      "bg": "tower_studio_dusk",
+      "bgm": "tense_heartbeat",
+      "steps": [
+        {
+          "id": "s2_iso_1",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Сырой свет из верхнего окна башни падал прямо на бледное полотно. Девушка угасала с каждым днем, но продолжала улыбаться без единой жалобы, видя дикий восторг мужа."
+        },
+        {
+          "id": "s2_iso_2",
+          "type": "dialogue",
+          "char": "painter",
+          "emotion": "manic",
+          "text": "Я не вижу твоей бледности — я вижу только оттенки, которые ложатся на холст с твоих собственных щек!"
+        },
+        {
+          "id": "s2_iso_3",
+          "type": "jump",
+          "next_scene": "act2_final_stroke"
+        }
+      ]
+    },
+    "act2_final_stroke": {
+      "bg": "tower_studio_dusk",
+      "bgm": "tense_heartbeat",
+      "steps": [
+        {
+          "id": "s2_fin_1",
+          "type": "dialogue",
+          "char": "maiden",
+          "emotion": "fading",
+          "text": "В башне так холодно... словно весь мой свет уходит на этот холст..."
+        },
+        {
+          "id": "s2_fin_2",
+          "type": "dialogue",
+          "char": "painter",
+          "emotion": "manic",
+          "text": "Не двигайся! Остался лишь один оттенок на устах и один блик в глазах. Сейчас холст оживет!"
+        },
+        {
+          "id": "s2_fin_3",
+          "type": "sfx",
+          "sound": "brush_stroke"
+        },
+        {
+          "id": "s2_fin_4",
+          "type": "choice",
+          "char": "painter",
+          "emotion": "manic",
+          "prompt_text": "Кисть замерла над губами портрета. Решающее мгновение:",
+          "options": [
+            {
+              "text": "Нанести последний штрих и завершить портрет",
+              "stats_delta": {
+                "sanity": -20,
+                "obsession": 30
+              },
+              "next_scene": "ending_canonical"
+            },
+            {
+              "text": "В ужасе прозреть и бросить холст в пылающий камин",
+              "stats_delta": {
+                "sanity": 15,
+                "obsession": -40
+              },
+              "next_scene": "ending_salvation"
+            }
+          ]
+        }
+      ]
+    },
+    "ending_canonical": {
+      "bg": "tower_studio_dusk",
+      "bgm": "tragic_piano",
+      "steps": [
+        {
+          "id": "end_can_1",
+          "type": "dialogue",
+          "char": "painter",
+          "emotion": "manic",
+          "text": "Готово! Воистину, это сама Жизнь!"
+        },
+        {
+          "id": "end_can_2",
+          "type": "dialogue",
+          "char": "narrator",
+          "text": "Художник в восторге обернулся взглянуть на возлюбленную, чтобы разделить с ней триумф. Но в кресле сидела мертвая."
+        },
+        {
+          "id": "end_can_3",
+          "type": "dialogue",
+          "char": "painter",
+          "emotion": "despair",
+          "text": "Она... мертва! Я перелил всю ее душу в краски..."
+        },
+        {
+          "id": "end_can_4",
+          "type": "condition_branch",
+          "condition": "sanity <= 35",
+          "true_next": "ending_madness_epilogue",
+          "false_next": "ending_canonical_epilogue"
+        }
+      ]
+    },
+    "ending_canonical_epilogue": {
+      "bg": "castle_corridor_night",
+      "bgm": "wind_howling_castle",
+      "steps": [
+        {
+          "id": "end_can_ep_1",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "fear",
+          "text": "Книга выскользнула из моих пальцев. Бросив последний полный ужаса взгляд на овальную раму в нише, я разбудил Педро и бежал из проклятого замка в ночь."
+        },
+        {
+          "id": "end_can_ep_2",
+          "type": "end",
+          "ending_id": "CANONICAL_TRAGEDY",
+          "title": "Концовка 1: Сама Жизнь (Канон)"
+        }
+      ]
+    },
+    "ending_madness_epilogue": {
+      "bg": "portrait_alcove_closeup",
+      "bgm": "tense_heartbeat",
+      "steps": [
+        {
+          "id": "end_mad_ep_1",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "delirium",
+          "text": "Лихорадка стерла границы времени. Я поднял с пола засохшую кисть. Она не умерла — она ждет, когда я закончу следующий мазок...",
+          "ai_flavor": {
+            "enabled": true,
+            "prompt": "Напиши финальную мысль героя, который вообразил себя тем самым художником."
+          }
+        },
+        {
+          "id": "end_mad_ep_2",
+          "type": "end",
+          "ending_id": "SECRET_MADNESS",
+          "title": "Концовка 2: Пленник рамы (Безумие)"
+        }
+      ]
+    },
+    "ending_salvation": {
+      "bg": "tower_studio_fire",
+      "bgm": "melancholy_strings",
+      "steps": [
+        {
+          "id": "end_sal_1",
+          "type": "sfx",
+          "sound": "fire_crackle"
+        },
+        {
+          "id": "end_sal_2",
+          "type": "dialogue",
+          "char": "painter",
+          "emotion": "despair",
+          "text": "Будь проклято искусство, если оно пьет твою кровь! Пусть холст сгорит дотла."
+        },
+        {
+          "id": "end_sal_3",
+          "type": "dialogue",
+          "char": "maiden",
+          "emotion": "smiling",
+          "text": "Ты вернулся ко мне... Мне больше не холодно."
+        },
+        {
+          "id": "end_sal_4",
+          "type": "bg_change",
+          "bg": "castle_bedroom_candlelight"
+        },
+        {
+          "id": "end_sal_5",
+          "type": "dialogue",
+          "char": "traveler",
+          "emotion": "neutral",
+          "text": "Я закрыл книгу. В нише на стене висела лишь пустая позолоченная рама. Боль в ране утихла, и я впервые за ночь спокойно уснул."
+        },
+        {
+          "id": "end_sal_6",
+          "type": "end",
+          "ending_id": "ALTERNATIVE_SALVATION",
+          "title": "Концовка 3: Спасение (Альтернатива)"
+        }
+      ]
+    }
+  }
+}

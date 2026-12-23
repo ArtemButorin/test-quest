@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "maiden_smiling.jpeg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
